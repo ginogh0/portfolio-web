@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { isSheetHash } from './route'
+import { isSheetHash, readableLinkSelector } from './route'
 
 /**
  * Las fichas viven en la dirección («#caso/dona»), así se pueden compartir y andan Atrás, Adelante y recargar.
@@ -86,6 +86,10 @@ export function useSheetHash(): string {
       if (!(link instanceof HTMLAnchorElement) || link.target === '_blank' || !isSheetHash(link.hash)) return
       if (link.origin + link.pathname !== window.location.origin + window.location.pathname) return
       event.preventDefault()
+      // La ficha devuelve el foco al elemento que lo tenía al abrirse: si el clic fue en la imagen
+      // (link oculto para lectores de pantalla), se pasa antes al link legible del mismo proyecto.
+      const origin = link.getAttribute('aria-hidden') === 'true' ? document.querySelector<HTMLElement>(readableLinkSelector(link.hash)) : link
+      origin?.focus({ preventScroll: true })
       openSheet(link.hash)
     }
     document.addEventListener('click', onClick)

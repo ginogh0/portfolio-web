@@ -76,10 +76,10 @@ export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
         <path d="M150 160v400M144 160h12M144 560h12" />
       </g>
       <text
-        transform="translate(140 372) rotate(-90)"
+        transform="translate(138 372) rotate(-90)"
         textAnchor="middle"
         className="fill-celeste"
-        fontSize="13"
+        fontSize="16"
       >
         67,5 m
       </text>

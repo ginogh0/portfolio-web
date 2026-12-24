@@ -20,3 +20,9 @@ export function parseSheetRoute(hash: string, known: KnownIds): SheetRoute | nul
 
 /** ¿Es un link a una ficha? Sirve para atajar el clic antes de que el navegador mueva la página. */
 export const isSheetHash = (hash: string): boolean => /^#(caso|puesto)\//.test(hash)
+
+/**
+ * Selector del link legible que abre una ficha. La imagen de cada proyecto es un segundo link al mismo lugar,
+ * oculto para lectores de pantalla: al cerrar la ficha, el foco tiene que volver al legible, no a ese.
+ */
+export const readableLinkSelector = (hash: string) => `a[href="${hash.replace(/["\\]/g, '\\$&')}"]:not([aria-hidden="true"])`
