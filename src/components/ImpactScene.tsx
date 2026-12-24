@@ -78,7 +78,7 @@ export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
       <text
         transform="translate(138 372) rotate(-90)"
         textAnchor="middle"
-        className="fill-celeste"
+        className="fill-celeste max-md:hidden"
         fontSize="16"
       >
         67,5 m
