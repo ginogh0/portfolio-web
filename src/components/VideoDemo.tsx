@@ -19,7 +19,7 @@ export function VideoDemo({ video, title, cover }: VideoDemoProps) {
         alt={cover.alt}
         width={cover.width}
         height={cover.height}
-        className="h-auto w-full rounded-lg border border-line"
+        className="h-auto w-full rounded-lg border border-hair"
       />
     ) : null
   }
@@ -32,7 +32,7 @@ export function VideoDemo({ video, title, cover }: VideoDemoProps) {
         playsInline
         preload="metadata"
         aria-label={`Video de ${title}`}
-        className="aspect-video w-full rounded-lg border border-line bg-black"
+        className="aspect-video w-full rounded-lg border border-hair bg-black"
       />
     )
   }
@@ -43,7 +43,7 @@ export function VideoDemo({ video, title, cover }: VideoDemoProps) {
       title={`Video de ${title}`}
       allow="fullscreen; encrypted-media; picture-in-picture"
       referrerPolicy="strict-origin-when-cross-origin"
-      className={`rounded-lg border border-line bg-black ${
+      className={`rounded-lg border border-hair bg-black ${
         source.vertical ? 'mx-auto aspect-[9/16] w-full max-w-80' : 'aspect-video w-full'
       }`}
     />

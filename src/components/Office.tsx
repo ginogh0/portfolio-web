@@ -1,124 +1,129 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { agents } from '../data/office'
 import { publicUrl } from '../lib/assets'
+import { agentHash, caseHash } from '../lib/route'
+import { lineLink } from '../lib/ui'
+import { Icon } from './Icon'
 
-export function Office({ onOpenProject }: { onOpenProject: (id: string) => void }) {
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [day, setDay] = useState(false)
-  const scroller = useRef<HTMLDivElement>(null)
-  const selected = agents.find((agent) => agent.id === selectedId)
+/** Cada escena tiene una versión liviana para el celular. La de día recién se baja cuando alguien la pide. */
+const scene = (name: 'noche' | 'dia') => ({
+  src: publicUrl(`projects/oficina-${name}.webp`),
+  srcSet: `${publicUrl(`projects/oficina-${name}-960.webp`)} 960w, ${publicUrl(`projects/oficina-${name}.webp`)} 1920w`,
+})
 
-  // En el celular la escena es más ancha que la pantalla: se recorre con el dedo y arranca mostrando el medio.
-  useEffect(() => {
-    const element = scroller.current
-    if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2
-  }, [])
+const sceneAlt = (day: boolean) =>
+  `Mi oficina 3D de ${day ? 'día' : 'noche'}: dos edificios abiertos a la calle, como una casa de muñecas, con los agentes trabajando en sus escritorios.`
 
-  const select = (id: string) => {
-    const next = id === selectedId ? null : id
-    setSelectedId(next)
-    const element = scroller.current
-    const agent = agents.find((item) => item.id === next)
-    if (element && agent) {
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      element.scrollTo({
-        left: (element.scrollWidth * agent.x) / 100 - element.clientWidth / 2,
-        behavior: calm ? 'auto' : 'smooth',
-      })
-    }
-  }
+interface OfficeProps {
+  day: boolean
+  onToggleDay: () => void
+  /** El agente de la ficha abierta, que queda iluminado en la escena. */
+  litAgentId: string | null
+}
+
+export function Office({ day, onToggleDay, litAgentId }: OfficeProps) {
+  // La imagen de día pesa lo suyo: no se pide hasta el primer clic, y el barrido espera a que llegue.
+  const [dayRequested, setDayRequested] = useState(false)
+  const [dayReady, setDayReady] = useState(false)
+  const [hoverId, setHoverId] = useState<string | null>(null)
+  const lit = hoverId ?? litAgentId
+  const showDay = day && dayReady
 
   return (
-    <figure className="mx-auto max-w-[88rem] md:px-5">
-      <div className="relative overflow-hidden border-y border-line md:rounded-2xl md:border">
-        <div ref={scroller} className="office-scroll overflow-x-auto">
-          <div className="office-scene relative aspect-video w-[210%] md:w-full">
+    <>
+      <div className="scene-wrap">
+        <div className="scene">
+          <img
+            {...scene('noche')}
+            sizes="100vw"
+            alt={sceneAlt(showDay)}
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+          />
+          {dayRequested && (
             <img
-              src={publicUrl('projects/oficina-noche.webp')}
-              alt="Oficina 3D vista de frente, de noche: dos edificios con carteles de neón, abiertos como una casa de muñecas, con agentes trabajando en sus escritorios"
-              width={1920}
-              height={1080}
-              fetchPriority="high"
-              className="absolute inset-0 size-full object-cover"
-            />
-            <img
-              src={publicUrl('projects/oficina-dia.webp')}
+              {...scene('dia')}
+              sizes="100vw"
               alt=""
               width={1920}
               height={1080}
-              fetchPriority="low"
-              decoding="async"
-              className={`office-day absolute inset-0 size-full object-cover ${day ? 'is-day' : ''}`}
+              onLoad={() => setDayReady(true)}
+              className={`scene-day ${showDay ? 'is-on' : ''}`}
             />
-            {agents.map((agent) => (
-              // Atajo para el mouse y el dedo. Con teclado o lector de pantalla se usan los botones de abajo.
-              <button
-                key={agent.id}
-                type="button"
-                tabIndex={-1}
-                aria-hidden="true"
-                onClick={() => select(agent.id)}
-                style={{ left: `${agent.x}%`, top: `${agent.y}%` }}
-                className={`office-pin ${agent.id === selectedId ? 'is-selected' : ''}`}
-              >
-                <span className="office-pin-name">{agent.name}</span>
-              </button>
-            ))}
-          </div>
+          )}
+          {agents.map((agent) => (
+            // Atajo para el mouse. Con teclado, lector de pantalla o el dedo se usan los botones de abajo.
+            <a
+              key={agent.id}
+              href={agentHash(agent.id)}
+              tabIndex={-1}
+              aria-hidden="true"
+              style={{ left: `${agent.x}%`, top: `${agent.y}%` }}
+              className={`pin ${agent.id === lit ? 'is-lit' : ''}`}
+            >
+              <span className="pin-name">{agent.name}</span>
+            </a>
+          ))}
         </div>
         <button
           type="button"
           aria-pressed={day}
-          onClick={() => setDay((value) => !value)}
-          className="absolute top-3 right-3 rounded-md bg-ink/80 px-4 py-2.5 text-sm font-medium backdrop-blur-md transition-colors duration-150 hover:bg-ink"
+          onClick={() => {
+            setDayRequested(true)
+            onToggleDay()
+          }}
+          className="absolute top-[4%] right-[3%] z-10 flex min-h-11 items-center gap-2 rounded-full border border-white/45 bg-night/80 px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-ink md:top-[21%] md:right-[4.5%] md:text-sm"
         >
-          {day ? 'Ver de noche' : 'Ver de día'}
+          <Icon name={day ? 'moon' : 'sun'} />
+          <span>Ver de {day ? 'noche' : 'día'}</span>
         </button>
       </div>
 
-      <figcaption className="grid gap-x-10 gap-y-5 px-5 pt-6 md:grid-cols-[1fr_1fr] md:px-1">
+      <section
+        id="oficina"
+        aria-labelledby="oficina-titulo"
+        className="mx-auto grid w-full max-w-[90rem] gap-x-12 gap-y-6 px-5 pt-7 pb-10 md:pt-9 md:pb-14 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-start"
+      >
         <div>
-          <ul className="flex flex-wrap gap-2" aria-label="Agentes de la oficina">
+          <h2 id="oficina-titulo" className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-semibold tracking-[-0.045em]">
+            ¿Qué te quita tiempo?
+          </h2>
+          <p className="mt-2 max-w-[34em] leading-relaxed text-(--hero-soft)">
+            Elegí una tarea y mirá qué prepara el agente de mi oficina que se ocupa de eso, y qué decido yo. Son ejemplos
+            escritos de antemano: acá no hay IA en vivo y no se manda nada.
+          </p>
+        </div>
+        <div>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {agents.map((agent) => (
               <li key={agent.id}>
-                <button
-                  type="button"
-                  aria-pressed={agent.id === selectedId}
-                  onClick={() => select(agent.id)}
-                  className="rounded-md border border-line px-3.5 py-2 text-sm text-muted transition-colors duration-150 hover:border-line-strong hover:text-text aria-pressed:border-celeste aria-pressed:text-text"
+                <a
+                  href={agentHash(agent.id)}
+                  aria-haspopup="dialog"
+                  onMouseEnter={() => setHoverId(agent.id)}
+                  onMouseLeave={() => setHoverId(null)}
+                  onFocus={() => setHoverId(agent.id)}
+                  onBlur={() => setHoverId(null)}
+                  className="flex h-full min-h-16 flex-col justify-center rounded-2xl border border-(--hero-line) px-4 py-2.5 transition-colors duration-200 hover:border-celeste hover:bg-celeste hover:text-ink"
                 >
-                  {agent.name}
-                </button>
+                  <span className="leading-tight font-semibold">{agent.task}</span>
+                  <span className="mt-0.5 text-sm opacity-80">con {agent.name}</span>
+                </a>
               </li>
             ))}
           </ul>
+          <p className="mt-4 flex flex-wrap gap-x-7 gap-y-1 text-[15px]">
+            <a href="#crm" className={lineLink}>
+              Ver el CRM donde trabajan
+              <Icon name="down" />
+            </a>
+            <a href={caseHash('oficina-3d')} aria-haspopup="dialog" className={lineLink}>
+              Cómo hice la oficina
+            </a>
+          </p>
         </div>
-        <div className="min-h-28">
-          <div aria-live="polite">
-            {selected && (
-              <p key={selected.id} className="office-note leading-relaxed text-muted">
-                <strong className="font-medium text-text">
-                  {selected.name}, {selected.role.toLowerCase()}.
-                </strong>{' '}
-                {selected.does}
-              </p>
-            )}
-          </div>
-          {!selected && (
-            <p className="leading-relaxed text-muted">
-              Mi oficina 3D: cada personaje es un agente de IA con un puesto. Tocá uno para ver qué hace. Ninguno manda nada
-              sin que yo lo apruebe.
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={() => onOpenProject('oficina-3d')}
-            className="mt-2 py-1 text-sm text-text underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:decoration-celeste"
-          >
-            Ver cómo la hice
-          </button>
-        </div>
-      </figcaption>
-    </figure>
+      </section>
+    </>
   )
 }

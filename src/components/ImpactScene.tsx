@@ -33,7 +33,7 @@ const GROUND = 560
 /** Plano del Obelisco (67,5 m, con sus proporciones reales) y un asteroide a punto de llegar. */
 export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
   return (
-    <svg viewBox={viewBox} className={className} fill="none" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
+    <svg viewBox={viewBox} className={className} fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       <g fill="#fff" opacity="0.45">
         {STARS.map(([x, y]) => (
           <circle key={`${x}-${y}`} cx={x} cy={y} r="1" />
@@ -46,7 +46,7 @@ export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
         ))}
       </g>
 
-      <g className="fill-ink" stroke="#fff" strokeOpacity="0.16">
+      <g className="fill-night" stroke="#fff" strokeOpacity="0.16">
         {BUILDINGS.map(([x, width, height]) => (
           <g key={x}>
             <rect x={x} y={GROUND - height} width={width} height={height} />
@@ -59,14 +59,14 @@ export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
       </g>
 
       <g stroke="#fff" strokeOpacity="0.2">
-        <path d={`M0 ${GROUND}H560`} />
+        <path d={`M-400 ${GROUND}H960`} />
         <path d="M158 560 20 640M242 560l138 80" />
         <path d="M200 584v14M200 612v20" strokeOpacity="0.35" />
-        <ellipse cx="200" cy="562" rx="58" ry="7" className="fill-ink" />
+        <ellipse cx="200" cy="562" rx="58" ry="7" className="fill-night" />
       </g>
 
-      <g strokeLinejoin="round" className="stroke-text">
-        <path d="M180 560 189.6 187 200 160 210.4 187 220 560Z" className="fill-panel" />
+      <g strokeLinejoin="round" className="stroke-white">
+        <path d="M180 560 189.6 187 200 160 210.4 187 220 560Z" className="fill-night-2" />
         <path d="M206 560 203 187 200 160 210.4 187 220 560Z" fill="#fff" fillOpacity="0.09" strokeOpacity="0.55" />
         <path d="M189.6 187 203 187 210.4 187" strokeOpacity="0.55" />
         <path d="M194 193v7M198.5 193v7M189 560v-13h7v13" strokeOpacity="0.7" />
@@ -78,7 +78,7 @@ export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
       <text
         transform="translate(140 372) rotate(-90)"
         textAnchor="middle"
-        className="fill-celeste font-mono"
+        className="fill-celeste"
         fontSize="13"
       >
         67,5 m
@@ -93,7 +93,7 @@ export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
         </g>
         <path
           d="M343 73 356 62 374 64 386 76 388 92 377 106 359 109 344 101 337 87Z"
-          className="fill-ink stroke-ember"
+          className="fill-night stroke-ember"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />

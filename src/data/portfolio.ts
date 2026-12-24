@@ -1,9 +1,10 @@
 /**
  * ÚNICO ARCHIVO QUE HAY QUE EDITAR para cambiar el contenido de la web.
  *
- * Sumar un proyecto: copiá uno de la lista `projects`, pegalo abajo y cambiá los textos y el `id`.
- * Con `featured` sale como tarjeta grande; sin eso, en la lista «Más proyectos».
- * Lo que es opcional y no tengas (link, video, repositorio), no lo pongas: la web no lo muestra.
+ * Sumar un proyecto: copiá uno de la lista `projectList`, pegalo abajo y cambiá los textos y el `id`.
+ * El `id` arma la dirección de la ficha: con `id: 'dona'` queda en «#caso/dona».
+ * Los tres casos grandes de arriba se eligen en `mainCaseIds`. Los de clientes salen primero solos.
+ * Lo que es opcional y no tengas (link, video, repositorio, «cómo se hizo»), no lo pongas: la web no lo muestra.
  * Esta web es pública: acá nunca van claves, contraseñas ni datos de clientes.
  */
 
@@ -18,6 +19,9 @@ export interface SiteConfig {
   name: string
   location: string
   headline: string
+  /** A dónde lleva «Hablemos». */
+  contactUrl: string
+  contactHandle: string
   /** Dirección final de la web, por ejemplo «https://ginobruno.com». Vacía, se detecta al publicar. */
   url: string
   seo: { title: string; description: string }
@@ -44,6 +48,24 @@ export interface Reference extends ProjectLink {
 
 export type ProjectCategory = 'Sistemas para negocios' | 'IA y automatización' | 'Apps y tiendas'
 
+/** De quién es el trabajo: los de clientes salen primero. */
+export type ProjectKind = 'cliente' | 'propio' | 'contenido'
+
+/**
+ * «Cómo se hizo». Solo hechos que figuran en las notas del proyecto. Cada lista es opcional:
+ * si no hay nada comprobado, no se pone y la web no muestra ese bloque.
+ */
+export interface Making {
+  /** Qué se decidió y quién lo pidió. */
+  decided?: string[]
+  /** Qué parte hizo la IA. */
+  ai?: string[]
+  /** Qué falló y cómo se corrigió. */
+  failed?: string[]
+  /** Qué aprendí. Lo escribe Gino con sus palabras; mientras esté vacío, no se muestra. */
+  learned?: string
+}
+
 /** Solo opiniones reales y publicadas con permiso. */
 export interface Testimonial {
   quote: string
@@ -53,17 +75,26 @@ export interface Testimonial {
 export interface Project {
   /** Único, en minúsculas y con guiones. */
   id: string
+  /** El problema que resuelve, dicho como lo diría quien lo sufre. */
   title: string
+  /** Nombre del proyecto o del negocio. */
+  name: string
+  /** En qué está hoy: «En uso», «Demo con datos ficticios»… */
+  status: string
+  kind: ProjectKind
+  /** La idea principal, en una o dos frases. Abre la ficha. */
+  lead: string
+  /** «Qué podés comprobar»: qué puede probar el visitante y qué no. */
+  check: string
   summary: string
-  /** Grupo en el que aparece dentro de «Más proyectos». */
+  /** Para los filtros de la lista. */
   category: ProjectCategory
-  /** Tamaño de la tarjeta si es un proyecto destacado. Sin esto, va a la lista «Más proyectos». */
-  featured?: 'normal' | 'wide' | 'tall'
   cover: ProjectCover
-  /** Dato corto que se destaca en la tarjeta. */
+  /** Dato corto que se destaca. */
   highlight?: string
   problem: string
   solution: string[]
+  making?: Making
   stack: string[]
   results: string[]
   testimonial?: Testimonial
@@ -87,23 +118,19 @@ export interface StackCategory {
   items: string[]
 }
 
-export interface RoadmapItem {
-  period: string
-  title: string
-  description: string
-}
-
 const tiktokUrl = 'https://www.tiktok.com/@_que.pasaria.si.3d_'
 
 export const siteConfig: SiteConfig = {
   name: 'Gino Bruno',
   location: 'Concordia, Argentina',
-  headline: 'Armo sistemas, webs y automatizaciones con IA para negocios reales.',
+  headline: 'Hago webs y sistemas para negocios de Concordia. Los construyo con ayuda de la IA.',
+  contactUrl: 'https://www.instagram.com/aparece.concordia/',
+  contactHandle: '@aparece.concordia',
   url: '',
   seo: {
-    title: 'Gino Bruno | IA aplicada, automatizaciones y desarrollo web',
+    title: 'Gino Bruno | Webs, sistemas e IA para negocios de Concordia',
     description:
-      'Portafolio de Gino Bruno, de Concordia, Entre Ríos: sistemas para negocios locales, webs y automatizaciones hechas con ayuda de la IA.',
+      'Proyectos de Gino Bruno, de Concordia, Entre Ríos: sistemas en uso en negocios locales, una oficina 3D de agentes de IA y demos para probar.',
   },
   email: '',
   githubUrl: 'https://github.com/ginogh0',
@@ -118,13 +145,17 @@ export const siteConfig: SiteConfig = {
   ],
 }
 
-export const projects: Project[] = [
+const projectList: Project[] = [
   {
     id: 'climatizacion',
-    title: 'App de servicio técnico con IA',
+    title: 'Una visita técnica sin señal',
+    name: 'GC Climatización',
+    status: 'En uso',
+    kind: 'cliente',
+    lead: 'La visita queda guardada aunque se corte la conexión. La IA sugiere y el técnico decide.',
+    check: 'En la demo, buscá un equipo y mirá sus mediciones. Guardar sin conexión no se puede probar en la demo: eso funciona con una cuenta real del sistema.',
     summary: 'Clientes, equipos, agenda y diagnóstico de fallas para un técnico en refrigeración de Concordia.',
     category: 'Sistemas para negocios',
-    featured: 'wide',
     cover: {
       type: 'image',
       src: 'projects/sistema-climatizacion.webp',
@@ -143,6 +174,26 @@ export const projects: Project[] = [
       'Una app aparte para que cada cliente vea solo sus equipos.',
     ],
     stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'Cloudflare Pages', 'Claude', 'PWA'],
+    making: {
+      decided: [
+        'Que ande sin internet, porque Guido trabaja en lugares sin señal.',
+        'El diagnóstico se apoya en reglas fijas, que funcionan sin conexión. La IA solo da una opinión.',
+        'La app para los clientes de Guido no estaba en el plan: se sumó cuando él la pidió.',
+        'Pedí sacar una parte sobre bromatología porque la IA la había hecho mal.',
+      ],
+      ai: [
+        'Claude escribió el código y lo publicó.',
+        'Propuso cosas que no estaban pedidas y quedaron, como las garantías que se cuentan solas y el recorrido del día.',
+        'Una revisión del código terminó en seis arreglos.',
+      ],
+      failed: [
+        'Al sincronizar bajaban 39 de 66 registros.',
+        'El diagnóstico decía «probable» con solo dos señales.',
+        'La pantalla de inicio no abría. Apareció probando, antes de publicar.',
+        'La app tomaba como normal un día en que el equipo tenía fallas.',
+        'Todo eso se corrigió el 21 de diciembre de 2026.',
+      ],
+    },
     results: ['Publicada para GC Climatización.', 'Demo abierta, con datos inventados.'],
     testimonial: {
       quote:
@@ -193,10 +244,14 @@ export const projects: Project[] = [
   },
   {
     id: 'contenido-ia',
-    title: '¿Qué pasaría si...?',
+    title: 'Contar una pregunta en pocos segundos',
+    name: '¿Qué pasaría si...?, mi cuenta de TikTok',
+    status: 'Cuenta activa',
+    kind: 'contenido',
+    lead: 'Probé cómo contar una pregunta en pocos segundos, con simulaciones en 3D y edición hecha con código.',
+    check: 'El video se puede ver acá mismo. Los números son los que mostraba TikTok el 24 de diciembre de 2026 y no se actualizan solos.',
     summary: 'Mi cuenta de TikTok: catástrofes y curiosidades en 3D, hechas con ayuda de la IA.',
     category: 'IA y automatización',
-    featured: 'tall',
     cover: { type: 'impact' },
     highlight: '100.500 vistas en un video',
     problem:
@@ -249,10 +304,14 @@ export const projects: Project[] = [
   },
   {
     id: 'dona',
-    title: 'Dona, dictado médico',
+    title: 'Del dictado al borrador, sin que el audio salga del equipo',
+    name: 'Dona, dictado médico',
+    status: 'Demo con datos ficticios',
+    kind: 'propio',
+    lead: 'El navegador transcribe el audio en el mismo equipo y marca las frases dudosas para que las revise una persona.',
+    check: 'Abrí la demo y usá el audio de ejemplo. No cargues datos reales de pacientes: es una prueba y no está habilitada para uso clínico.',
     summary: 'Una médica dicta la consulta y la app arma el borrador. La IA corre en el propio dispositivo.',
     category: 'IA y automatización',
-    featured: 'wide',
     cover: {
       type: 'image',
       src: 'projects/dona-dictado.webp',
@@ -270,9 +329,22 @@ export const projects: Project[] = [
       'La app marca lo dudoso, como una cifra sin unidad o un lado corregido, y deja volver a escuchar cada frase.',
     ],
     stack: ['TypeScript', 'React', 'Whisper', 'Transformers.js', 'PWA', 'Playwright'],
+    making: {
+      ai: [
+        'Claude hizo el diseño, el código, las pruebas y los documentos. Codex revisó el código.',
+        'La voz del audio de ejemplo se generó con ElevenLabs: no es de una persona real.',
+      ],
+      failed: [
+        'El ejemplo se trababa al bajar el modelo, en «65 de 76 MB».',
+        'Una regla de seguridad de la página bloqueaba las letras.',
+        'Se probó darle al modelo el audio anterior como contexto. En una grabación el error bajó de 17,0 % a 15,1 % y en otra subió de 20,8 % a 22,6 %, así que se descartó.',
+        'Sigue pendiente: cuando la app corta el audio frase por frase, se equivoca más que con el archivo entero.',
+      ],
+    },
     results: [
       'Demo publicada, solo para datos ficticios. No está habilitada para uso clínico.',
-      'Comparé dos modelos con el mismo audio: el elegido se equivocó en 9,4 de cada 100 palabras y el otro, en 24,5.',
+      'Un ensayo puntual, el 12 de diciembre de 2026: con un mismo audio de 36 segundos y 53 palabras (voz sintética, texto ficticio), el modelo elegido se equivocó en 9,4 de cada 100 palabras y el más chico, en 24,5.',
+      'Es una sola corrida con el archivo entero. No alcanza para decir cómo rinde con voces reales.',
     ],
     links: [{ label: 'Probar la demo', url: 'https://dona-dictado.pages.dev' }],
     shownAt: [
@@ -299,10 +371,14 @@ export const projects: Project[] = [
   },
   {
     id: 'yointima',
-    title: 'YoIntima',
+    title: 'Vender por internet y saber qué queda en stock',
+    name: 'YoIntima',
+    status: 'Tienda publicada',
+    kind: 'cliente',
+    lead: 'El pedido empieza en el catálogo y llega al comercio por WhatsApp con el detalle ya armado.',
+    check: 'Recorré el catálogo y los filtros sin mandar pedidos. El panel de stock es interno y no se ve desde afuera.',
     summary: 'Tienda online, panel de stock y presencia en Google para un comercio de lencería.',
     category: 'Apps y tiendas',
-    featured: 'normal',
     cover: {
       type: 'image',
       src: 'projects/yointima-logo.webp',
@@ -353,10 +429,14 @@ export const projects: Project[] = [
   },
   {
     id: 'muebleria',
-    title: 'Sistema para una fábrica de muebles',
+    title: '¿Cuánto dejó cada mueble?',
+    name: 'El Galpón Amoblamientos',
+    status: 'En uso',
+    kind: 'cliente',
+    lead: 'Cada gasto se anota en el trabajo al que corresponde. Así se ve la diferencia entre lo presupuestado y lo que costó.',
+    check: 'En la demo, seguí un trabajo desde el presupuesto hasta la caja. La opinión de los dueños cuenta su experiencia: el tiempo que ahorran no está medido.',
     summary: 'Trabajos, presupuestos y caja en un solo lugar para El Galpón Amoblamientos.',
     category: 'Sistemas para negocios',
-    featured: 'normal',
     cover: {
       type: 'image',
       src: 'projects/sistema-muebleria.webp',
@@ -373,6 +453,24 @@ export const projects: Project[] = [
       'Las planillas que ya tenían se pasaron al sistema.',
     ],
     stack: ['JavaScript', 'Node.js', 'Cloudflare Pages', 'Cloudflare D1'],
+    making: {
+      decided: [
+        'Javier, uno de los dueños, marcó lo principal: que cada gasto quede en su trabajo.',
+        'También pidió no cargar más planillas viejas y que los presupuestos tengan numeración propia.',
+        'La suma por día se sacó porque a él lo confundía.',
+        'Yo pedí tres perfiles privados, uno por persona, y un logo que se viera más.',
+      ],
+      ai: [
+        'Hubo una revisión cruzada con Codex y otra automática. Lo que encontraron se arregló.',
+        'La contraseña del sistema no la conoce ni la escribe la IA.',
+      ],
+      failed: [
+        'El saludo decía «Buen día» pasada la medianoche.',
+        'El reparto por socio dio 0 % durante tres días, hasta que se corrigió el 13 de diciembre.',
+        'Un cuadro de ganancias contaba trabajos viejos y hubo que corregir qué sumaba.',
+        'Con un número de WhatsApp incompleto el sistema armaba mal el contacto. Ahora, si el número no está entero, no arma ninguno.',
+      ],
+    },
     results: ['En uso en el negocio desde diciembre de 2026.', 'Demo abierta con un negocio inventado.'],
     testimonial: {
       quote:
@@ -407,10 +505,14 @@ export const projects: Project[] = [
   },
   {
     id: 'anota',
-    title: 'Anotá',
+    title: 'Tareas, notas y links que estaban en tres lugares',
+    name: 'Anotá',
+    status: 'En uso',
+    kind: 'propio',
+    lead: 'Las notas y las tareas se sincronizan entre la compu y el celular, y la app avisa cuando toca hacer algo.',
+    check: 'La demo deja mirar las tareas y el calendario con datos de prueba.',
     summary: 'Tareas, notas, calendario y comidas en una app que se usa en la compu y el celular.',
     category: 'Apps y tiendas',
-    featured: 'normal',
     cover: {
       type: 'image',
       src: 'projects/anota.webp',
@@ -461,7 +563,12 @@ export const projects: Project[] = [
   },
   {
     id: 'taller',
-    title: 'Taller ConcorMec',
+    title: 'Seguir cada auto sin papeles ni chats',
+    name: 'Taller ConcorMec',
+    status: 'Sistema entregado',
+    kind: 'cliente',
+    lead: 'La página es pública. Las órdenes de trabajo y las fotos de cada auto quedan en el sistema interno.',
+    check: 'En la página se ven los servicios y el botón para pedir turno. El sistema interno se muestra en el caso de Aparecé.',
     summary: 'Página y sistema con órdenes de trabajo, turnos, señas y fotos de cada auto.',
     category: 'Sistemas para negocios',
     cover: {
@@ -503,7 +610,12 @@ export const projects: Project[] = [
   },
   {
     id: 'gimnasio',
-    title: 'TDE Gimnasio',
+    title: 'Asistencias y cuotas en un solo lugar',
+    name: 'TDE Gimnasio',
+    status: 'En uso',
+    kind: 'cliente',
+    lead: 'La lista de cada clase y las cuotas se consultan en el mismo sistema.',
+    check: 'La página pública presenta el gimnasio. El caso de Aparecé tiene la opinión de quien usa el sistema.',
     summary: 'Alumnos, cuotas y la lista de cada clase, desde el celular o la compu.',
     category: 'Sistemas para negocios',
     cover: {
@@ -542,7 +654,12 @@ export const projects: Project[] = [
   },
   {
     id: 'ferreteria',
-    title: 'Sistema para ferreterías',
+    title: 'Encontrar un producto entre miles, con el mostrador lleno',
+    name: 'Sistema para ferreterías',
+    status: 'Hecho en equipo, versión 0.7',
+    kind: 'propio',
+    lead: 'El buscador entiende abreviaturas, para no frenar el mostrador.',
+    check: 'En la demo, probá buscar «torni 4x40». Este sistema lo hicimos en equipo.',
     summary: 'Ventas, stock y clientes en la compu del local. Hecho en equipo.',
     category: 'Sistemas para negocios',
     cover: { type: 'none' },
@@ -569,7 +686,12 @@ export const projects: Project[] = [
   },
   {
     id: 'oficina-3d',
-    title: 'Oficina 3D de agentes',
+    title: 'Ver quién está con qué cuando trabajan varios agentes',
+    name: 'Oficina 3D de agentes',
+    status: 'Uso propio, en desarrollo',
+    kind: 'propio',
+    lead: 'La oficina muestra el puesto de cada agente. Esta web enseña seis de los diez, en imágenes con datos inventados.',
+    check: 'En la portada, cambiá la luz o elegí una tarea. Los ejemplos de esta web están escritos de antemano: no ejecutan agentes ni mandan mensajes.',
     summary: 'Una oficina en 3D donde cada personaje es un agente de IA con su puesto y su estado en vivo.',
     category: 'IA y automatización',
     cover: {
@@ -589,7 +711,7 @@ export const projects: Project[] = [
     ],
     stack: ['Three.js', 'Blender', 'Python', 'JavaScript', 'Node.js', 'Claude Code'],
     results: ['Funciona en mi compu, conectada al CRM. Sigo desarrollándola.'],
-    links: [{ label: 'Verla en la portada', url: '#' }],
+    links: [{ label: 'Verla en la portada', url: '#inicio' }],
     shownAt: [],
     notShownReason:
       'Es de uso propio porque trabaja con contactos reales. En la portada de esta web hay una imagen real de la oficina, con datos inventados.',
@@ -609,7 +731,12 @@ export const projects: Project[] = [
   },
   {
     id: 'crm',
-    title: 'CRM con agentes',
+    title: 'No olvidarse de ningún cliente ni escribirle dos veces',
+    name: 'CRM con agentes',
+    status: 'Uso propio, en desarrollo',
+    kind: 'propio',
+    lead: 'Las consultas se ordenan en un tablero. Los agentes proponen el paso siguiente y yo decido qué se hace.',
+    check: 'Compará el inicio con el tablero. Son capturas reales del sistema con negocios y cifras de prueba: no hay datos de clientes.',
     summary: 'Clientes, mensajes, agenda, presupuestos y plata en un solo lugar, con agentes que preparan el trabajo.',
     category: 'IA y automatización',
     cover: {
@@ -648,7 +775,12 @@ export const projects: Project[] = [
   },
   {
     id: 'sistemas-utiles',
-    title: 'Asistentes para el día a día',
+    title: 'Empezar el día sabiendo qué es lo importante',
+    name: 'Asistentes para el día a día',
+    status: 'Uso propio',
+    kind: 'propio',
+    lead: 'Los asistentes juntan lo pendiente y preparan borradores que reviso antes de usar.',
+    check: 'No hay demo pública porque trabaja con correo y tareas personales.',
     summary: 'Resumen de la mañana, correo ordenado, revisión semanal y un consejo para decidir.',
     category: 'IA y automatización',
     cover: { type: 'none' },
@@ -670,6 +802,26 @@ export const projects: Project[] = [
   },
 ]
 
+const KIND_ORDER: ProjectKind[] = ['cliente', 'propio', 'contenido']
+
+/** Los proyectos, con los de clientes primero. Dentro de cada grupo se respeta el orden de la lista. */
+export const projects: Project[] = KIND_ORDER.flatMap((kind) => projectList.filter((project) => project.kind === kind))
+
+/** Los tres casos que se muestran grandes, en orden. El primero ocupa todo el ancho. */
+export const mainCaseIds = ['climatizacion', 'muebleria', 'dona']
+
+/** Los números de TikTok se cargan a mano: al cambiarlos, cambiá también la fecha. */
+export const tiktok = {
+  url: tiktokUrl,
+  handle: '@_que.pasaria.si.3d_',
+  measuredOn: '24 de diciembre de 2026',
+  facts: [
+    '100.500 vistas y 6.180 me gusta en la simulación del asteroide.',
+    'Unas 200.000 vistas entre los 8 videos de la cuenta.',
+    '858 seguidores.',
+  ],
+}
+
 export const stack: StackCategory[] = [
   {
     title: 'IA y automatización',
@@ -688,24 +840,10 @@ export const stack: StackCategory[] = [
   },
 ]
 
-export const roadmapIntro =
-  'Empecé por lo práctico: construir, mostrarlo y corregirlo con quien lo usa. El próximo paso es sumar la base teórica.'
-
-export const roadmap: RoadmapItem[] = [
-  {
-    period: 'Hoy',
-    title: 'Proyectos en uso',
-    description: 'Tengo mi emprendimiento, Aparecé, con sistemas y webs para negocios de Concordia.',
-  },
-  {
-    period: 'En paralelo',
-    title: 'Inglés, matemática y lógica',
-    description: 'Estudio lo que más voy a necesitar para entender cómo funcionan los modelos.',
-  },
-  {
-    period: 'Desde 2027',
-    title: 'Formación en IA y ciencia de datos',
-    description:
-      'Cursos, práctica con datos y más base teórica, camino a Ingeniería en IA o Ciencia de Datos.',
-  },
-]
+export const about = {
+  opening: 'Soy Gino. Con Aparecé trabajo con negocios de Concordia.',
+  paragraphs: [
+    'Empiezo por preguntar cómo hacen la tarea hoy. Después diseño y programo una solución con asistentes de IA (Claude Code y Codex), la pruebo y la ajusto con quien la usa. El sistema de ferretería lo hicimos en equipo.',
+    'En 2027 quiero reforzar matemática, Python e inglés, camino a Ingeniería en Inteligencia Artificial o Ciencia de Datos. Una pregunta que quiero poder responder por mi cuenta: cómo saber si un modelo se equivoca menos que una regla simple.',
+  ],
+}

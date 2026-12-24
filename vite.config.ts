@@ -23,6 +23,20 @@ function seoTags(): Plugin {
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' })
 
       return [
+        // La escena de la portada es lo más grande de la primera pantalla: se pide antes de que arranque la página.
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            as: 'image',
+            type: 'image/webp',
+            href: `${base}projects/oficina-noche.webp`,
+            imagesrcset: `${base}projects/oficina-noche-960.webp 960w, ${base}projects/oficina-noche.webp 1920w`,
+            imagesizes: '100vw',
+            fetchpriority: 'high',
+          },
+          injectTo: 'head',
+        },
         { tag: 'title', children: title, injectTo: 'head' },
         meta({ name: 'description', content: description }),
         meta({ property: 'og:type', content: 'website' }),
