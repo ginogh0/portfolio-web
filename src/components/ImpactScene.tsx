@@ -1,8 +1,6 @@
 interface ImpactSceneProps {
   viewBox: string
   className?: string
-  /** Solo la portada se anima. */
-  animated?: boolean
 }
 
 /** Edificios a cada lado: [x, ancho, alto]. */
@@ -33,7 +31,7 @@ const STARS = [
 const GROUND = 560
 
 /** Plano del Obelisco (67,5 m, con sus proporciones reales) y un asteroide a punto de llegar. */
-export function ImpactScene({ viewBox, className, animated = false }: ImpactSceneProps) {
+export function ImpactScene({ viewBox, className }: ImpactSceneProps) {
   return (
     <svg viewBox={viewBox} className={className} fill="none" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
       <g fill="#fff" opacity="0.45">
@@ -87,7 +85,7 @@ export function ImpactScene({ viewBox, className, animated = false }: ImpactScen
       </text>
 
       <path d="M330 100 208 157" className="stroke-ember" strokeDasharray="5 6" opacity="0.7" />
-      <g className={animated ? 'asteroid' : undefined}>
+      <g>
         <g className="stroke-ember" strokeLinecap="round">
           <path d="M388 74 548 1" opacity="0.8" />
           <path d="M380 60 474 17" opacity="0.45" />

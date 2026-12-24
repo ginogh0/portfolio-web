@@ -1,4 +1,5 @@
 import { siteConfig, type SocialLink } from '../data/portfolio'
+import { Logo } from './Logo'
 
 const contacts: SocialLink[] = [
   { label: 'GitHub', handle: siteConfig.githubUrl.replace('https://', ''), url: siteConfig.githubUrl },
@@ -30,8 +31,8 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <p className="mt-16 text-sm text-muted">
-          © {year} {siteConfig.name}
+        <p className="mt-16 flex items-center gap-3 text-sm text-muted">
+          <Logo className="size-5 text-text" />© {year} {siteConfig.name}
         </p>
       </div>
     </footer>

@@ -18,7 +18,6 @@ export interface SiteConfig {
   name: string
   location: string
   headline: string
-  intro: string
   /** Dirección final de la web, por ejemplo «https://ginobruno.com». Vacía, se detecta al publicar. */
   url: string
   seo: { title: string; description: string }
@@ -26,8 +25,6 @@ export interface SiteConfig {
   email: string
   githubUrl: string
   socials: SocialLink[]
-  /** `id` del proyecto que se abre desde el dibujo de la portada. */
-  heroProjectId: string
 }
 
 export type ProjectCover =
@@ -100,10 +97,8 @@ const tiktokUrl = 'https://www.tiktok.com/@_que.pasaria.si.3d_'
 
 export const siteConfig: SiteConfig = {
   name: 'Gino Bruno',
-  location: 'Concordia, AR',
+  location: 'Concordia, Argentina',
   headline: 'Armo sistemas, webs y automatizaciones con IA para negocios reales.',
-  intro:
-    'Parto de un problema concreto, diseño la solución con ayuda de la IA y la pruebo hasta que alguien la pueda usar todos los días.',
   url: '',
   seo: {
     title: 'Gino Bruno | IA aplicada, automatizaciones y desarrollo web',
@@ -121,7 +116,6 @@ export const siteConfig: SiteConfig = {
       url: 'https://www.instagram.com/aparece.concordia/',
     },
   ],
-  heroProjectId: 'contenido-ia',
 }
 
 export const projects: Project[] = [
@@ -242,7 +236,7 @@ export const projects: Project[] = [
       {
         label: 'Obelisco de Buenos Aires',
         url: 'https://es.wikipedia.org/wiki/Obelisco_de_Buenos_Aires',
-        note: 'Las medidas del dibujo de la portada de esta web.',
+        note: 'Las medidas del dibujo de la tarjeta.',
       },
       { label: 'HyperFrames', url: 'https://hyperframes.heygen.com', note: 'Herramienta para armar videos con código.' },
       {
@@ -574,31 +568,82 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'agente-ventas',
-    title: 'Agente «A quién le escribo hoy»',
-    summary: 'Revisa los contactos, elige a quién conviene escribirle y deja el mensaje listo.',
+    id: 'oficina-3d',
+    title: 'Oficina 3D de agentes',
+    summary: 'Una oficina en 3D donde cada personaje es un agente de IA con su puesto y su estado en vivo.',
     category: 'IA y automatización',
-    cover: { type: 'none' },
-    problem:
-      'Decidir cada día a quién escribirle y redactar cada mensaje a mano lleva tiempo, y es fácil olvidarse de alguien.',
+    cover: {
+      type: 'image',
+      src: 'projects/oficina-noche.webp',
+      alt: 'Oficina 3D de noche, con dos edificios, carteles de neón y agentes en sus escritorios',
+      width: 1920,
+      height: 1080,
+      fit: 'cover',
+    },
+    problem: 'Cuando varios agentes trabajan a la vez, una lista de tareas no deja ver quién está con qué ni qué espera respuesta.',
     solution: [
-      'Un ciclo propio, sin frameworks: el modelo pide una herramienta, lee el resultado y decide el paso siguiente.',
-      'Tres herramientas: ver las tareas de hoy, ver un negocio y guardar en la memoria.',
-      'No recibe teléfonos ni manda nada: una persona revisa y envía.',
+      'Diez agentes con nombre y puesto: vender, hacer seguimiento, ordenar el tablero, buscar clientes, cobrar y leer los números.',
+      'Se ve en el momento quién trabaja, quién está libre y quién dejó algo para revisar.',
+      'La luz acompaña la hora del día y cada personaje va a su escritorio cuando tiene un pedido.',
+      'Los agentes preparan y una persona aprueba: nada se manda solo.',
     ],
-    stack: ['Node.js', 'Claude Code', 'Agentes con herramientas'],
-    results: ['En prueba. Todavía no hay resultados medidos.'],
-    links: [{ label: 'Probarlo en esta página', url: '#agente' }],
+    stack: ['Three.js', 'Blender', 'Python', 'JavaScript', 'Node.js', 'Claude Code'],
+    results: ['Funciona en mi compu, conectada al CRM. Sigo desarrollándola.'],
+    links: [{ label: 'Verla en la portada', url: '#' }],
     shownAt: [],
     notShownReason:
-      'El original es de uso propio porque trabaja con contactos reales. Podés probar una versión con negocios inventados en esta página.',
+      'Es de uso propio porque trabaja con contactos reales. En la portada de esta web hay una imagen real de la oficina, con datos inventados.',
     sources: [
+      { label: 'Three.js', url: 'https://threejs.org/docs/', note: 'Documentación para mostrar 3D en el navegador.' },
+      {
+        label: 'Blender con Python',
+        url: 'https://docs.blender.org/api/current/',
+        note: 'Documentación para construir los edificios con código.',
+      },
       {
         label: 'Claude Code',
         url: 'https://code.claude.com/docs',
-        note: 'Documentación de la herramienta que razona y escribe los mensajes.',
+        note: 'Documentación de la herramienta con la que piensan los agentes.',
       },
+    ],
+  },
+  {
+    id: 'crm',
+    title: 'CRM con agentes',
+    summary: 'Clientes, mensajes, agenda, presupuestos y plata en un solo lugar, con agentes que preparan el trabajo.',
+    category: 'IA y automatización',
+    cover: {
+      type: 'image',
+      src: 'projects/crm-inicio.webp',
+      alt: 'Inicio del CRM con gráficos de mensajes, embudo de ventas y plata por mes, con datos inventados',
+      width: 1600,
+      height: 945,
+      fit: 'cover',
+    },
+    problem: 'Con los clientes repartidos entre chats, notas y planillas, es fácil olvidarse de alguien o escribirle dos veces.',
+    solution: [
+      'Inicio con lo que conviene hacer hoy, el embudo de ventas y la plata del mes.',
+      'Tablero por etapas, mensajes, agenda, presupuestos, informes y páginas entregadas.',
+      'Se le puede pedir algo a un agente con una frase, y lo que propone espera aprobación.',
+      'Reglas de cuidado: los teléfonos y la plata general no le llegan al modelo, y a quien no contestó no se le insiste.',
+    ],
+    stack: ['Node.js', 'JavaScript', 'CSS', 'Claude Code'],
+    results: ['Lo uso en mi compu y tiene pruebas automáticas. Sigo desarrollándolo.'],
+    links: [{ label: 'Ver las pantallas', url: '#crm' }],
+    shownAt: [],
+    notShownReason: 'Es de uso propio porque guarda contactos reales. Las capturas de esta web usan negocios inventados.',
+    sources: [
       { label: 'Node.js', url: 'https://nodejs.org/docs/latest/api/', note: 'Documentación de la base sobre la que corre.' },
+      {
+        label: 'MDN: avisos en vivo del servidor',
+        url: 'https://developer.mozilla.org/es/docs/Web/API/Server-sent_events',
+        note: 'Cómo se actualiza la pantalla sin recargarla.',
+      },
+      {
+        label: 'Claude Code',
+        url: 'https://code.claude.com/docs',
+        note: 'Documentación de la herramienta con la que piensan los agentes.',
+      },
     ],
   },
   {
@@ -621,29 +666,6 @@ export const projects: Project[] = [
       'Es de uso propio: trabaja con correo y tareas personales.',
     sources: [
       { label: 'Claude Code', url: 'https://code.claude.com/docs', note: 'Documentación de las automatizaciones.' },
-    ],
-  },
-  {
-    id: 'agencia-os',
-    title: 'Agencia OS',
-    summary: 'Sistema para una agencia de marketing: contactos, propuestas, contenido y costos.',
-    category: 'IA y automatización',
-    cover: { type: 'none' },
-    problem: 'Una agencia chica reparte el trabajo entre muchas herramientas y pierde de vista cada cliente.',
-    solution: [
-      'Contactos, análisis, propuestas en PDF y clientes en un solo sistema.',
-      'Cada dato del análisis aclara si está verificado, cargado a mano o deducido.',
-      'Los mensajes necesitan la aprobación de una persona.',
-    ],
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle', 'Vitest'],
-    results: ['Desarrollo propio, con pruebas automáticas. No está publicado.'],
-    links: [],
-    shownAt: [],
-    notShownReason:
-      'Todavía no está publicado.',
-    sources: [
-      { label: 'Next.js', url: 'https://nextjs.org/docs', note: 'Documentación de la herramienta con la que está hecho.' },
-      { label: 'Drizzle', url: 'https://orm.drizzle.team/docs/overview', note: 'Documentación para manejar los datos.' },
     ],
   },
 ]

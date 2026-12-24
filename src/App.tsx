@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { AgentDemo } from './components/AgentDemo'
+import { CrmSection } from './components/CrmSection'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
@@ -8,14 +8,13 @@ import { ProjectList } from './components/ProjectList'
 import { ProjectModal } from './components/ProjectModal'
 import { RoadmapSection } from './components/RoadmapSection'
 import { StackSection } from './components/StackSection'
-import { projects, siteConfig } from './data/portfolio'
+import { projects } from './data/portfolio'
 
 export default function App() {
   const [openId, setOpenId] = useState<string | null>(null)
   const closeProject = useCallback(() => setOpenId(null), [])
 
   const openProject = projects.find((project) => project.id === openId)
-  const heroProject = projects.find((project) => project.id === siteConfig.heroProjectId)
 
   return (
     <>
@@ -27,7 +26,7 @@ export default function App() {
       </a>
       <Navbar />
       <main id="contenido">
-        <Hero project={heroProject} onOpenProject={setOpenId} />
+        <Hero onOpenProject={setOpenId} />
         <section id="proyectos" aria-labelledby="proyectos-titulo" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
           <h2 id="proyectos-titulo" className="text-3xl font-semibold tracking-tight md:text-4xl">
             Proyectos
@@ -42,7 +41,7 @@ export default function App() {
           </div>
           <ProjectList projects={projects.filter((project) => !project.featured)} onOpen={setOpenId} />
         </section>
-        <AgentDemo />
+        <CrmSection onOpenProject={setOpenId} />
         <StackSection />
         <RoadmapSection />
       </main>

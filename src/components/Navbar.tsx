@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { siteConfig } from '../data/portfolio'
+import { Logo } from './Logo'
 
 const LINKS = [
   { href: '#proyectos', label: 'Proyectos' },
-  { href: '#agente', label: 'Agente' },
+  { href: '#crm', label: 'CRM' },
   { href: '#stack', label: 'Stack' },
   { href: '#recorrido', label: 'Recorrido' },
   { href: '#contacto', label: 'Contacto' },
@@ -26,10 +27,11 @@ export function Navbar() {
       }`}
     >
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <a href="#" className="hidden font-medium tracking-tight sm:block">
-          {siteConfig.name}
+        <a href="#" aria-label={`${siteConfig.name}, volver al inicio`} className="flex shrink-0 items-center gap-3 py-2">
+          <Logo className="size-6" />
+          <span className="hidden font-medium tracking-tight sm:block">{siteConfig.name}</span>
         </a>
-        <ul className="flex w-full justify-between text-sm text-muted sm:w-auto sm:gap-7">
+        <ul className="flex justify-between gap-3 text-[13px] text-muted sm:gap-7 sm:text-sm">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="block py-3 transition-colors duration-150 hover:text-text">

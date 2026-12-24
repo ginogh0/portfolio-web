@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
-import { projects, siteConfig } from '../src/data/portfolio.ts'
+import { projects } from '../src/data/portfolio.ts'
 import { parseVideo } from '../src/lib/video.ts'
 
 // Corren antes de cada publicación y avisan si algo de portfolio.ts quedó mal cargado.
@@ -12,8 +12,8 @@ test('cada proyecto tiene un id distinto', () => {
   assert.deepEqual(repeated, [], 'Hay proyectos con el mismo id: cambiá uno')
 })
 
-test('el proyecto de la portada existe', () => {
-  assert.ok(projects.some((project) => project.id === siteConfig.heroProjectId))
+test('los proyectos que se abren desde la portada y el CRM existen', () => {
+  for (const id of ['oficina-3d', 'crm']) assert.ok(projects.some((project) => project.id === id), `Falta «${id}»`)
 })
 
 for (const project of projects) {

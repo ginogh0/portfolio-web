@@ -6,7 +6,7 @@ Web personal con mis proyectos de IA aplicada, automatizaciones y desarrollo web
 
 ## Cambiar el contenido
 
-Todo el contenido está en [src/data/portfolio.ts](src/data/portfolio.ts): textos, proyectos, links, stack y recorrido. No hace falta tocar otro archivo.
+Todo el contenido está en [src/data/portfolio.ts](src/data/portfolio.ts): textos, proyectos, links, stack y recorrido. Los agentes de la oficina 3D de la portada están en [src/data/office.ts](src/data/office.ts).
 
 Es un sitio público: ahí no van claves ni datos de clientes.
 
@@ -28,4 +28,4 @@ npm run build
 
 ## Publicación
 
-En Vercel no necesita configuración. Para GitHub Pages está [.github/workflows/deploy.yml](.github/workflows/deploy.yml), que solo corre si la variable `PUBLICAR_EN_PAGES` del repositorio vale `si`.
+Está en https://ginogh0.github.io/portfolio-web/. Cada `git push` a `main` la prueba y la publica sola con [.github/workflows/deploy.yml](.github/workflows/deploy.yml).

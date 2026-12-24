@@ -19,7 +19,7 @@ function seoTags(): Plugin {
     transformIndexHtml() {
       const { title, description } = siteConfig.seo
       const siteUrl = resolveSiteUrl()
-      const image = siteUrl ? `${siteUrl}/og.png` : `${base}og.png`
+      const image = siteUrl ? `${siteUrl}/og.jpg` : `${base}og.jpg`
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' })
 
       return [
