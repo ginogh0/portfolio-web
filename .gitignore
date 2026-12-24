@@ -1,0 +1,43 @@
+# Claves y contraseñas: nunca se suben
+.env*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+credenciales*
+service-account*.json
+secrets/
+secrets.*
+
+# Bases de datos, copias y datos privados
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*dump*.sql
+*backup*.sql
+.data/
+privado/
+
+# Se vuelve a generar
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+.wrangler/
+*.tsbuildinfo
+
+# Registros, sistema y editores
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.code-workspace
+.claude/settings.local.json

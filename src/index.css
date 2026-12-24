@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #09090b;
+  --color-panel: #0e0e11;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.24);
+  --color-text: #ededef;
+  --color-muted: #a1a1aa;
+  /* Celeste de la bandera: acento de la web. */
+  --color-celeste: #93cdf6;
+  /* Solo para el asteroide. */
+  --color-ember: #ffb482;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-text);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-celeste);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-celeste);
+    color: var(--color-ink);
+  }
+}
+
+/* El único movimiento que arranca solo: el asteroide entra una vez y se detiene. */
+.asteroid {
+  animation: approach 1.8s var(--ease-out-strong) both;
+}
+
+@keyframes approach {
+  from {
+    transform: translate(198px, -91px);
+    opacity: 0;
+  }
+}
+
+.case-study[open] {
+  animation: open-case 0.24s var(--ease-out-strong);
+}
+
+.case-study::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes open-case {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
