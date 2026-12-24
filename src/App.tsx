@@ -18,7 +18,7 @@ import { takeLeftToSection, useSheetHash } from './lib/useSheetRoute'
 const KNOWN = { casos: projects.map((project) => project.id), puestos: agents.map((agent) => agent.id) }
 
 /** Secciones a las que se puede llegar desde una ficha: al cerrarla, el foco va ahí. */
-const SECTIONS = ['inicio', 'proyectos', 'crm', 'laboratorio', 'sobre-mi', 'contacto']
+const SECTIONS = ['inicio', 'proyectos', 'crm', 'laboratorio', 'sobre-mi', 'bitacora', 'contacto']
 
 export default function App() {
   const hash = useSheetHash()

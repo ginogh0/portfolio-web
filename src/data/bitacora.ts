@@ -2,7 +2,7 @@
  * BITÁCORA: notas cortas de lo que fui probando y aprendiendo.
  *
  * Mientras la lista esté vacía, la sección «Bitácora» NO aparece en la web.
- * Solo se cargan entradas reales, escritas por Gino. Nada inventado.
+ * Solo se cargan entradas reales: cosas que pasaron y se pueden comprobar. Nada inventado.
  *
  * Para sumar una entrada:
  *   1. Copiá el ejemplo de abajo (lo que está entre las líneas de guiones), sin las dos barras «//» de cada renglón.
@@ -38,4 +38,15 @@ export interface LogEntry {
   link?: { label: string; url: string }
 }
 
-export const entries: LogEntry[] = []
+export const entries: LogEntry[] = [
+  {
+    id: 'atras-sacaba-de-la-web',
+    date: '2026-12-24',
+    title: 'El botón Atrás te sacaba de la web',
+    body: [
+      'Al probar la versión anterior de este portafolio apareció un error: con la ficha de un proyecto abierta, el botón Atrás del navegador no cerraba la ficha, te sacaba de la web.',
+      'La causa: la ficha se abría sin cambiar la dirección de la página, así que para el navegador no había ningún paso al que volver.',
+      'Ahora cada ficha tiene su propia dirección, como …/#caso/dona. Atrás la cierra, recargar la deja abierta y el link se puede compartir. El arreglo se programó y se probó con ayuda de IA.',
+    ],
+  },
+]

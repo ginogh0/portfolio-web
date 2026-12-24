@@ -14,7 +14,7 @@ Todo el contenido está en la carpeta [src/data](src/data). Es un sitio público
 |---|---|
 | [portfolio.ts](src/data/portfolio.ts) | Mis datos, los 12 proyectos, los números de TikTok, «Sobre mí» y «Con qué trabajo» |
 | [office.ts](src/data/office.ts) | Los seis agentes de la portada: la tarea, el ejemplo y el mensaje para copiar |
-| [bitacora.ts](src/data/bitacora.ts) | La bitácora. Mientras esté vacía, la sección no aparece. Adentro dice cómo sumar una entrada |
+| [bitacora.ts](src/data/bitacora.ts) | La bitácora. Adentro dice cómo sumar una entrada |
 
 Cada ficha tiene su propia dirección para compartir:
 

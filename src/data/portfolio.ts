@@ -179,7 +179,6 @@ const projectList: Project[] = [
         'Que ande sin internet, porque Guido trabaja en lugares sin señal.',
         'El diagnóstico se apoya en reglas fijas, que funcionan sin conexión. La IA solo da una opinión.',
         'La app para los clientes de Guido no estaba en el plan: se sumó cuando él la pidió.',
-        'Pedí sacar una parte sobre bromatología porque la IA la había hecho mal.',
       ],
       ai: [
         'Claude escribió el código y lo publicó.',
@@ -844,6 +843,7 @@ export const about = {
   opening: 'Soy Gino. Con Aparecé trabajo con negocios de Concordia.',
   paragraphs: [
     'Empiezo por preguntar cómo hacen la tarea hoy. Después diseño y programo una solución con asistentes de IA (Claude Code y Codex), la pruebo y la ajusto con quien la usa. El sistema de ferretería lo hicimos en equipo.',
+    'Haciendo estos proyectos aprendí a armar sistemas nuevos, a entender mejor cómo trabajan las automatizaciones y Claude, y a crear y ordenar proyectos.',
     'En 2027 quiero reforzar matemática, Python e inglés, camino a Ingeniería en Inteligencia Artificial o Ciencia de Datos. Una pregunta que quiero poder responder por mi cuenta: cómo saber si un modelo se equivoca menos que una regla simple.',
   ],
 }
