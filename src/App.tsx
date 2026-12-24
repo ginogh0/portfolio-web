@@ -31,6 +31,13 @@ export default function App() {
   if (route && (route.kind !== last?.kind || route.id !== last.id)) setLast(route)
   const litAgentId = agent?.id ?? (last?.kind === 'puesto' ? last.id : null)
 
+  // Al entrar con un link directo a una sección (por ejemplo …/#crm), la página se arma después de que
+  // el navegador buscó ese lugar: hay que llevarlo una vez, cuando ya existe.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id && !id.includes('/')) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }, [])
+
   useEffect(() => {
     const name = project?.name ?? (agent && `${agent.task}, con ${agent.name}`)
     document.title = name ? `${name} | ${siteConfig.name}` : siteConfig.seo.title
