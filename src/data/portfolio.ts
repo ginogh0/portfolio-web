@@ -123,7 +123,7 @@ const tiktokUrl = 'https://www.tiktok.com/@_que.pasaria.si.3d_'
 export const siteConfig: SiteConfig = {
   name: 'Gino Bruno',
   location: 'Concordia, Argentina',
-  headline: 'Hago webs y sistemas para negocios de Concordia. Los construyo con ayuda de la IA.',
+  headline: 'Hago sistemas y páginas para que los negocios dejen de perder tiempo con planillas y papeles.',
   contactUrl: 'https://www.instagram.com/aparece.concordia/',
   contactHandle: '@aparece.concordia',
   url: '',
