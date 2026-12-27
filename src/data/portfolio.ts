@@ -128,7 +128,7 @@ export const siteConfig: SiteConfig = {
   contactHandle: '@aparece.concordia',
   url: '',
   seo: {
-    title: 'Gino Bruno | Webs, sistemas e IA para negocios de Concordia',
+    title: 'Gino Bruno | Sistemas y páginas web para negocios',
     description:
       'Proyectos de Gino Bruno, de Concordia, Entre Ríos: sistemas en uso en negocios locales, una oficina 3D de agentes de IA y demos para probar.',
   },
