@@ -12,7 +12,7 @@ Todo el contenido está en la carpeta [src/data](src/data). Es un sitio público
 
 | Archivo | Qué tiene |
 |---|---|
-| [portfolio.ts](src/data/portfolio.ts) | Mis datos, los 12 proyectos, los números de TikTok, «Sobre mí» y «Con qué trabajo» |
+| [portfolio.ts](src/data/portfolio.ts) | Mis datos, los 13 proyectos, los números de TikTok, «Sobre mí» y «Con qué trabajo» |
 | [office.ts](src/data/office.ts) | Los seis agentes de la portada: la tarea, el ejemplo y el mensaje para copiar |
 | [bitacora.ts](src/data/bitacora.ts) | La bitácora. Adentro dice cómo sumar una entrada |
 
