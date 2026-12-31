@@ -46,7 +46,7 @@ export interface Reference extends ProjectLink {
   note: string
 }
 
-export type ProjectCategory = 'Sistemas para negocios' | 'IA y automatización' | 'Apps y tiendas'
+export type ProjectCategory = 'Sistemas para negocios' | 'IA y automatización' | 'Apps y tiendas' | 'Videos'
 
 /** De quién es el trabajo: los de clientes salen primero. */
 export type ProjectKind = 'cliente' | 'propio' | 'contenido'
@@ -250,7 +250,7 @@ const projectList: Project[] = [
     lead: 'Probé cómo contar una pregunta en pocos segundos, con simulaciones en 3D y edición hecha con código.',
     check: 'El video se puede ver acá mismo. Los números son los que mostraba TikTok el 24 de diciembre de 2026 y no se actualizan solos.',
     summary: 'Mi cuenta de TikTok: catástrofes y curiosidades en 3D, hechas con ayuda de la IA.',
-    category: 'IA y automatización',
+    category: 'Videos',
     cover: { type: 'impact' },
     highlight: '100.500 vistas en un video',
     problem:
@@ -299,6 +299,91 @@ const projectList: Project[] = [
         note: 'Documentación para generar escenas en 3D con código.',
       },
       { label: 'Remotion', url: 'https://www.remotion.dev/docs', note: 'Documentación para editar videos con código.' },
+    ],
+  },
+  {
+    id: 'misterio-minimo',
+    title: 'Contar un misterio real en menos de un minuto',
+    name: 'Misterio Mínimo, shorts animados',
+    status: 'Cuenta nueva, primer short publicado',
+    kind: 'contenido',
+    lead: 'Cada short cuenta un caso real en 3D de pocos polígonos. Si algo es leyenda, el video lo dice.',
+    check: 'El primer short se puede ver en las dos cuentas: es la historia de Villa Epecuén, el pueblo que quedó bajo el agua.',
+    summary: 'Mi cuenta de historias reales en Instagram y TikTok, con escenas 3D hechas con código.',
+    category: 'Videos',
+    cover: {
+      type: 'image',
+      src: 'projects/misterio-minimo.webp',
+      alt: 'Dos escenas 3D del short de Epecuén: una calle con un hotel inundado y un hombre junto a su casa de ladrillo al atardecer',
+      width: 1200,
+      height: 683,
+      fit: 'cover',
+    },
+    problem: 'Una historia real tiene muchos datos y poco tiempo para contarlos. Es fácil exagerar para que enganche.',
+    solution: [
+      'El hecho central y las cifras se buscan en dos fuentes antes de escribir el guion.',
+      'Las escenas se arman con código, así se corrige una parte sin rehacer todo.',
+      'Cada escena tiene su ambiente y los objetos suenan cuando se mueven.',
+    ],
+    making: {
+      failed: [
+        'Los primeros videos iban muy rápido y el sonido en cada cambio de escena molestaba. Bajé el ritmo, saqué ese efecto y sumé sonido ambiente.',
+      ],
+    },
+    stack: ['Three.js', 'HyperFrames', 'Python', 'FFmpeg'],
+    results: ['Primer short publicado el 30 de diciembre de 2026 en Instagram y TikTok.'],
+    links: [
+      { label: 'Ver en Instagram', url: 'https://www.instagram.com/misteriominimo/' },
+      { label: 'Ver en TikTok', url: 'https://www.tiktok.com/@misteriominimo' },
+    ],
+    shownAt: [
+      { label: 'Instagram, @misteriominimo', url: 'https://www.instagram.com/misteriominimo/', note: 'La cuenta con los shorts.' },
+      { label: 'TikTok, @misteriominimo', url: 'https://www.tiktok.com/@misteriominimo', note: 'Los mismos shorts.' },
+    ],
+    sources: [
+      { label: 'Three.js', url: 'https://threejs.org/docs/', note: 'Documentación para armar las escenas 3D.' },
+      { label: 'HyperFrames', url: 'https://hyperframes.heygen.com', note: 'Herramienta para armar videos con código.' },
+    ],
+  },
+  {
+    id: 'enigma',
+    title: 'Pasar de una idea a un short de misterio',
+    name: 'Enigma, skill para Claude Code',
+    status: 'A la venta',
+    kind: 'propio',
+    lead: 'Se escribe una idea en español y la skill arma un short vertical, con guion, escenas 3D y subtítulos.',
+    check: 'En la página está el short completo de los fareros de las islas Flannan, hecho con Enigma. Para usarla hace falta Claude Code, que es pago y no viene incluido.',
+    summary: 'Mi primer producto digital: una skill para crear shorts animados de misterio, con su página y su tienda.',
+    category: 'Apps y tiendas',
+    cover: {
+      type: 'image',
+      src: 'projects/enigma.webp',
+      alt: 'Escena 3D pixelada: un farero de impermeable amarillo en un muelle, bajo la lluvia, con el faro encendido',
+      width: 1200,
+      height: 675,
+      fit: 'cover',
+    },
+    highlight: 'Mi primer producto a la venta',
+    problem: 'Hacer un short animado pide guion, escenas, sonido y edición. Empezar de cero en cada video lleva mucho tiempo.',
+    solution: [
+      'Trae cuatro escenas para cambiarles el lugar, la fecha, el clima y el texto.',
+      'Incluye un short completo de 58 segundos, con sus escenas abiertas para ver cómo está hecho.',
+      'Se elige entre cinco ambientes: marea, archivo, hielo, selva y día.',
+      'La página, el cobro y el envío de la descarga funcionan en la misma tienda.',
+    ],
+    making: {
+      decided: ['La página aclara qué hay que pagar aparte y no promete vistas ni ingresos.'],
+      ai: [
+        'El motor se apoya en claude-animation-skills, de Artem Novitckii, con licencia libre MIT, y en herramientas de Adrián Sáenz. Las escenas, los personajes y los guiones de misterio son propios de Enigma.',
+      ],
+    },
+    stack: ['Claude Code', 'Three.js', 'HyperFrames', 'Python', 'Hostinger'],
+    results: ['Página publicada y venta abierta desde el 30 de diciembre de 2026.'],
+    links: [{ label: 'Ver Enigma', url: 'https://misteriominimo.com' }],
+    shownAt: [{ label: 'misteriominimo.com', url: 'https://misteriominimo.com', note: 'La página, con el short completo y las preguntas.' }],
+    sources: [
+      { label: 'Skills de Claude Code', url: 'https://code.claude.com/docs/en/skills', note: 'Documentación de qué es una skill y cómo se usa.' },
+      { label: 'Three.js', url: 'https://threejs.org/docs/', note: 'Documentación para armar las escenas 3D.' },
     ],
   },
   {

@@ -17,8 +17,8 @@ test('cada proyecto tiene un id distinto y sirve para armar su dirección', () =
   for (const id of ids) assert.match(id, ID, `«${id}»: el id va en minúsculas, con guiones y sin tildes`)
 })
 
-test('están los 13 proyectos y los de clientes salen primero', () => {
-  assert.equal(projects.length, 13)
+test('están los 15 proyectos y los de clientes salen primero', () => {
+  assert.equal(projects.length, 15)
   const kinds = projects.map((project) => project.kind)
   const lastClient = kinds.lastIndexOf('cliente')
   assert.ok(kinds.slice(0, lastClient + 1).every((kind) => kind === 'cliente'), 'Hay un proyecto propio antes que uno de cliente')

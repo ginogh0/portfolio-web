@@ -89,7 +89,7 @@ function SideCase({ project, tint }: { project: Project; tint: string }) {
 
 type Filter = 'Todos' | 'Clientes' | ProjectCategory
 
-const FILTERS: Filter[] = ['Todos', 'Clientes', 'Sistemas para negocios', 'IA y automatización', 'Apps y tiendas']
+const FILTERS: Filter[] = ['Todos', 'Clientes', 'Sistemas para negocios', 'IA y automatización', 'Apps y tiendas', 'Videos']
 
 const matches = (project: Project, filter: Filter) =>
   filter === 'Todos' || (filter === 'Clientes' ? project.kind === 'cliente' : project.category === filter)
